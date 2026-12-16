@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package payment.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/yudha-Dlesmana/proto/payment/v1;paymentv1";
+
+service PaymentService {
+  rpc CreatePayment(CreatePaymentRequest) returns (CreatePaymentResponse);
+
+  rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse);
+
+  rpc RefundPayment(RefundPaymentRequest) returns (RefundPaymentResponse);
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  PAYMENT_STATUS_PENDING = 1;
+  PAYMENT_STATUS_PAID = 2;
+  PAYMENT_STATUS_FAILED = 3;
+  PAYMENT_STATUS_EXPIRED = 4;
+  PAYMENT_STATUS_REFUNDED = 5;
+}
+
+message Payment {
+  string id = 1;
+  string order_id = 2;
+  int64 amount = 3;
+  PaymentStatus status = 4;
+  string snap_token = 5;
+  string payment_url = 6;
+  string customer_name = 7;
+  string customer_email = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+  google.protobuf.Timestamp expires_at = 11;
+}
+
+message CreatePaymentRequest {
+  string order_id = 1;
+  int64 amount = 2;
+  string customer_name = 3;
+  string customer_email = 4;
+}
+
+message CreatePaymentResponse {
+  Payment payment = 1;
+}
+
+message GetPaymentRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentResponse {
+  Payment payment = 1;
+}
+
+message RefundPaymentRequest {
+  string payment_id = 1;
+}
+
+message RefundPaymentResponse {
+  Payment payment = 1;
+}
